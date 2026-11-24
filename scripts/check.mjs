@@ -1,0 +1,20 @@
+import {readFileSync,readdirSync,statSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const dist=path.join(root,'dist');
+const html=readFileSync(path.join(dist,'index.html'),'utf8');
+const css=readFileSync(path.join(dist,'styles.css'),'utf8');
+const app=readFileSync(path.join(dist,'app.js'),'utf8');
+const data=readFileSync(path.join(dist,'data.js'),'utf8');
+assert.match(html,/<html lang="uk">/);
+assert.doesNotMatch(app+css+data,/https:\/\/www\.figma\.com\/api\/mcp\/asset/);
+const assetNames=new Set([...app.matchAll(/['"]([a-f0-9]{5}\.(?:svg|png))['"]/g)].map(m=>m[1]));
+for(const m of data.matchAll(/['"]([a-f0-9]{5}\.(?:svg|png))['"]/g))assetNames.add(m[1]);
+for(const m of css.matchAll(/\.\/assets\/([^')]+)/g))assetNames.add(m[1]);
+assetNames.add('demo-document.pdf');
+for(const name of assetNames){assert.ok(statSync(path.join(dist,'assets',name)).size>0,`Missing asset: ${name}`);}
+assert.ok(readFileSync(path.join(dist,'assets/demo-document.pdf')).subarray(0,5).toString()==='%PDF-');
+assert.equal(JSON.parse(readFileSync(path.join(root,'.openai/hosting.json'),'utf8')).static.directory,'dist');
+console.log(`Checked HTML, local hosting manifest and ${assetNames.size} non-empty runtime assets. No temporary Figma URLs.`);
