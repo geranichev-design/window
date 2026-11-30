@@ -361,5 +361,13 @@
       "width": 1211,
       "height": 1264
     }
-  ]
+  ],
+  "delivery": {
+    "purpose": "MVP-прототип для демонстрації замовнику",
+    "platform": "Vercel",
+    "project": "evg-mvp",
+    "url": "https://evg-mvp.vercel.app",
+    "target": "production",
+    "status": "READY"
+  }
 }

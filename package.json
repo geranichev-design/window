@@ -3,5 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": {"dev": "node scripts/serve.mjs", "start": "node scripts/serve.mjs", "test": "node --test", "check": "node scripts/check.mjs"}
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/check.mjs",
+    "test": "node --test",
+    "check": "node scripts/check.mjs",
+    "test:a11y": "node scripts/a11y-audit.mjs",
+    "test:a11y:interactions": "node scripts/a11y-interactions.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "^1.65.1"
+  }
 }
